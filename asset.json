@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "suspended-ceiling",
+  "title": "Suspended ceiling",
+  "description": "One adjustable suspended ceiling for Blender: mineral panels resting in a grid of thin steel rails.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/suspended-ceiling",
+  "tags": [
+    "building",
+    "ceiling",
+    "dorm",
+    "modern",
+    "office",
+    "school",
+    "structure"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
