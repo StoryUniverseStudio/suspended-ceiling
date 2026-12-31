@@ -1,24 +1,75 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "suspended-ceiling",
   "title": "Suspended ceiling",
   "description": "One adjustable suspended ceiling for Blender: mineral panels resting in a grid of thin steel rails.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/suspended-ceiling",
-  "tags": [
-    "building",
-    "ceiling",
-    "dorm",
-    "modern",
-    "office",
-    "school",
-    "structure"
-  ],
+  "tags": ["building", "ceiling", "dorm", "modern", "office", "school", "structure"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {
+      "id": "ceiling-3660-x-4880",
+      "name": "Ceiling 3660 x 4880",
+      "offer": {"kind": "node_group", "name": "Suspended ceiling"},
+      "settings": {"Seed": 1}
+    },
+    {
+      "id": "square-panels",
+      "name": "Square panels",
+      "offer": {"kind": "node_group", "name": "Suspended ceiling"},
+      "settings": {"Seed": 2, "Length": 3.05, "Width": 3.05, "Panel length": 0.6096}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Suspended ceiling",
+        "kind": "node_group",
+        "file": "Suspended ceiling.blend",
+        "settings": [
+          {"name": "Length", "type": "number", "unit": "m", "default": 3.66, "min": 0.3, "max": 60.0, "description": "Along X"},
+          {"name": "Width", "type": "number", "unit": "m", "default": 4.88, "min": 0.3, "max": 60.0, "description": "Along Y"},
+          {"name": "Panel length", "type": "number", "unit": "m", "default": 1.2192, "min": 0.2, "max": 3.0, "description": "Along Y"},
+          {"name": "Panel width", "type": "number", "unit": "m", "default": 0.6096, "min": 0.2, "max": 3.0, "description": "Along X"},
+          {"name": "Rail width", "type": "number", "unit": "m", "default": 0.024, "min": 0.008, "max": 0.06},
+          {
+            "name": "Recess",
+            "type": "number",
+            "unit": "m",
+            "default": 0.001,
+            "min": 0.0,
+            "max": 0.02,
+            "description": "How far the panels sit above the face of the rails"
+          },
+          {"name": "Panel thickness", "type": "number", "unit": "m", "default": 0.016, "min": 0.005, "max": 0.06},
+          {
+            "name": "Sag",
+            "type": "number",
+            "unit": "m",
+            "default": 0.003,
+            "min": 0.0,
+            "max": 0.04,
+            "description": "Old panels bow downwards"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.2, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Panel", "Rail"],
+        "attributes": ["UVMap", "tone", "wear"]
+      },
+      {"name": "Suspended ceiling", "kind": "object", "file": "Suspended ceiling.blend"}
+    ]
   }
 }
